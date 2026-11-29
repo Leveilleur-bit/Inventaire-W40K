@@ -319,6 +319,12 @@ Fond de l'Accueil (7 octobre)
   titre « Jugement annuel » coupé à droite (aperçu/officiel déplacé dans la carte) ; l'Archiviste
   date les ajouts au jour local et non UTC.
 
+### Menu des statuts (29 novembre 2026)
+- `PaintCycleBtn` (units.jsx) : le menu de l'appui long s'ouvrait toujours vers le haut, dans la
+  liste qui défile, et ses premiers statuts étaient coupés sous la barre des filtres. Il est
+  maintenant affiché par-dessus l'écran (portail, position fixe), sous le bouton s'il y a la place,
+  sinon au-dessus, toujours entier. L'appui long ne sélectionne plus le texte du bouton.
+
 ### Livre de la Croisade : récit réécrit (12 novembre 2026)
 - `ViewChronicle.jsx` : titres tirés de l'événement marquant (« Le réveil du Dévoreur »,
   « L'élévation de… », « Le serment tenu », « La grande consécration », « Sous la bannière de… »),

@@ -236,7 +236,21 @@ function PaintCycleBtn({ status, onCycle, onSet }) {
   const [animKey, setAnimKey] = useState(0);
   const [showRipple, setShowRipple] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState(null);
+  const btnRef = useRef(null);
   const lpRef = useRef(null);
+  // Menu des statuts : placé à l'écran (hors de la liste qui défile), sous le bouton s'il y a la
+  // place, sinon au-dessus, et toujours entièrement visible (avant : ouvert vers le haut et coupé)
+  const openMenu = () => {
+    const r = btnRef.current?.getBoundingClientRect();
+    if (r) {
+      const h = PAINT_KEYS.length * 38 + 4, vh = window.innerHeight, margin = 8;
+      const below = vh - r.bottom - margin >= h;
+      const top = below ? r.bottom + 4 : Math.max(margin, r.top - 4 - h);
+      setMenuPos({ top: Math.min(top, vh - h - margin), left: Math.min(r.left, window.innerWidth - 150) });
+    }
+    setMenuOpen(true);
+  };
   const clearLP = () => { if (lpRef.current) { clearTimeout(lpRef.current); lpRef.current = null; } };
   const handleClick = () => {
     setAnimKey(k => k+1);
@@ -246,15 +260,16 @@ function PaintCycleBtn({ status, onCycle, onSet }) {
   };
   return (
     <div style={{ position:"relative" }}>
-    <button onClick={handleClick}
-      onContextMenu={(e) => { e.preventDefault(); setMenuOpen(true); }}
-      onTouchStart={() => { clearLP(); lpRef.current = setTimeout(() => setMenuOpen(true), 500); }}
+    <button ref={btnRef} onClick={handleClick}
+      onContextMenu={(e) => { e.preventDefault(); openMenu(); }}
+      onTouchStart={() => { clearLP(); lpRef.current = setTimeout(openMenu, 500); }}
       onTouchEnd={clearLP}
       onTouchMove={clearLP}
       title="Tap : avancer · appui long : choisir"
       style={{ display:"flex", alignItems:"center", gap:"6px", padding:"9px 12px",
         background:"#0d0b08", border:`1px solid ${ps.color}66`, cursor:"pointer",
         transition:"border-color 0.3s, background 0.3s", touchAction:"manipulation",
+        userSelect:"none", WebkitUserSelect:"none", WebkitTouchCallout:"none",
         position:"relative", overflow:"hidden" }}>
       {/* Ripple effect */}
       {showRipple && (
@@ -267,10 +282,10 @@ function PaintCycleBtn({ status, onCycle, onSet }) {
         animation:"slideLeft 0.2s ease both" }}>{ps.label}</span>
       <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={ps.color} strokeWidth="2.5" opacity="0.7"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
-    {menuOpen && (
+    {menuOpen && createPortal(
       <>
-        <div onClick={() => setMenuOpen(false)} style={{ position:"fixed", inset:0, zIndex:200 }} />
-        <div style={{ position:"absolute", bottom:"calc(100% + 4px)", left:0, zIndex:201, background:"#0d0b08", border:"1px solid #b8922a66", boxShadow:"0 4px 20px #000c", minWidth:"120px", animation:"splashIn 0.2s ease both" }}>
+        <div onClick={() => setMenuOpen(false)} style={{ position:"fixed", inset:0, zIndex:900 }} />
+        <div style={{ position:"fixed", top: menuPos ? menuPos.top + "px" : "30%", left: menuPos ? menuPos.left + "px" : "20%", zIndex:901, background:"#0d0b08", border:"1px solid #b8922a66", boxShadow:"0 4px 20px #000c", minWidth:"120px", animation:"splashIn 0.2s ease both" }}>
           {PAINT_KEYS.map(k => {
             const p = PAINT_STATUS[k];
             const cur = k === status;
@@ -283,7 +298,7 @@ function PaintCycleBtn({ status, onCycle, onSet }) {
             );
           })}
         </div>
-      </>
+      </>, document.body
     )}
     </div>
   );
