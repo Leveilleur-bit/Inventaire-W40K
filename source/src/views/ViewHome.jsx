@@ -1002,9 +1002,9 @@ export function ViewHome({ ready = true, onKeepLegacyOath, onSwearOathOn, onReli
             else if (daysIdle > 30)w = { icon:"❄", text:"Le silence des forges", col:"#5a6a7a" };
             else                   w = { icon:"☁", text:"Le calme avant la tempête", col:"#6a6a5a" };
             return (
-              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:"8px" }}>
-                <span style={{ color:"#b8922a", fontSize:"11px", letterSpacing:"3px", fontFamily:"'Cinzel',serif" }}>MESSAGE DU CHAPELAIN</span>
-                <span style={{ color:w.col, fontSize:"12px", fontFamily:"'Crimson Pro',serif", fontStyle:"italic" }}>{w.icon} {w.text}</span>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:"10px", marginBottom:"8px" }}>
+                <span style={{ color:"#b8922a", fontSize:"11px", letterSpacing:"3px", whiteSpace:"nowrap", fontFamily:"'Cinzel',serif" }}>MESSAGE DU CHAPELAIN</span>
+                <span style={{ color:w.col, fontSize:"12px", textAlign:"right", fontFamily:"'Crimson Pro',serif", fontStyle:"italic" }}>{w.icon} {w.text}</span>
               </div>
             );
           })()}

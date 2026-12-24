@@ -67,7 +67,8 @@ export function buildServiceRecord({ item, unitName, paintHistory = [], honors =
   if (colossus) entries.push({ label: "Colosse", text: "Classée parmi les colosses de la collection." });
   if (honors.length) entries.push({ label: "Titres", text: honors.map(x => x.label).join(" · ") + "." });
   const footer = item.paintStatus === "painted" ? `En service actif dans l'armée ${army}.` : `Attend son heure dans l'armée ${army}.`;
-  return { name, unitName, nickname: item.nickname || null, army, faction: item.faction, accent: f.accent || "#b8922a", entries, footer };
+  // (évite le double point quand le nom d'armée finit par « . »)
+  return { name, unitName, nickname: item.nickname || null, army, faction: item.faction, accent: f.accent || "#b8922a", entries, footer: footer.replace(/\.\.$/, ".") };
 }
 
 // ── Image partageable ──

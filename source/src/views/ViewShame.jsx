@@ -143,7 +143,7 @@ export function ViewShame({ onSwearOathOn, inventory, appState, onSetFate, onUpd
                 </div>
                 <div className={c.level >= 3 ? "curse-glitch" : ""} style={{ color:"#ecd8f4", fontSize:"14px", fontFamily:"'Cinzel',serif", fontWeight:"700", lineHeight:1.2, marginTop:"2px" }}>{it.nickname || u?.name}</div>
                 <div style={{ color:"#c8a8d8", fontSize:"12px", fontFamily:"'Crimson Pro',serif", fontStyle:"italic", lineHeight:1.35, marginTop:"2px" }}>
-                  <b style={{ fontStyle:"normal", fontFamily:"'Cinzel',serif", fontSize:"11px", fontWeight:"400" }}>{c.name}</b> · {c.frozen ? "corruption figée, l'ouvrage a commencé" : `${c.days} jour${c.days > 1 ? "s" : ""}`}. {c.text}
+                  <b style={{ fontStyle:"normal", fontFamily:"'Cinzel',serif", fontSize:"11px", fontWeight:"400" }}>{c.name}</b> · {c.frozen ? "corruption figée, l'ouvrage a commencé" : c.days ? `${c.days} jour${c.days > 1 ? "s" : ""}` : "depuis aujourd'hui"}. {c.text}
                 </div>
               </div>
             </div>
@@ -419,7 +419,7 @@ export function ViewShame({ onSwearOathOn, inventory, appState, onSetFate, onUpd
         return (
           <div style={{ padding:"12px 14px", borderTop:"1px solid #0d0d0d" }}>
             <div style={{ color:"#d8c8ac", fontSize:"12px", letterSpacing:"3px", fontFamily:"'Cinzel',serif", marginBottom:"10px" }}>PROGRESSION MENSUELLE <span style={{ color:"#9a8a6a", fontSize:"10px", letterSpacing:"1px" }}>· FIGURINES</span></div>
-            <div style={{ display:"flex", alignItems:"flex-end", gap:"6px", height:"80px" }}>
+            <div style={{ display:"flex", alignItems:"flex-end", gap:"6px", minHeight:"80px" }}>
               {months.map(m => (
                 <div key={m} style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", gap:"4px" }}>
                   <span style={{ color:"#b8922a", fontSize:"12px", fontFamily:"'Cinzel',serif" }}>{counts[m]}</span>

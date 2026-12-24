@@ -104,7 +104,8 @@ export function ViewChronicle({ inventory, paintHistory, ptsMap, promotions = []
     if (models >= 10) candidates.push("La grande consécration");
     if (facs[0]) candidates.push(`Sous la bannière ${deName(armyName(facs[0][0]))}`);
     if (buys) candidates.push("Le mois des acquisitions");
-    candidates.push("Un mois de veille");
+    // Repli : jamais « de veille » pour un mois où l'on a peint
+    candidates.push(...(r ? ["Le travail des pinceaux", "Nouvelles consécrations"] : ["Un mois de veille"]));
     const title = candidates.find(t => t !== prevTitle) || candidates[0];
     prevTitle = title;
 
@@ -147,7 +148,7 @@ export function ViewChronicle({ inventory, paintHistory, ptsMap, promotions = []
     promoList.forEach(p => S.push(`${armyName(p.faction)} s'éleva au rang de ${p.to}.`));
     named.filter(it => !bigSet.has(it.id) && r > 3).forEach(it => S.push(`${findUnit(it.faction, it.unitId)?.name} y reçut le nom de « ${it.nickname} ».`));
     if (buys && r) S.push(`${buys > 1 ? cap(nb(buys)) + " nouvelles reliques rejoignirent" : "Une nouvelle relique rejoignit"} l'arsenal.`);
-    chapterOf[k] = { num: ROMAN(idx + 1), title, text: S.join(" ") };
+    chapterOf[k] = { num: ROMAN(idx + 1), title, text: S.join(" ").replace(/([^.])\.\.(?!\.)/g, "$1.") };   // nom d'armée finissant par un point (« Chevaliers Imp. »)
   });
 
   const ICONS = { paint:"◈", founding:"⚔", buy:"▢" };

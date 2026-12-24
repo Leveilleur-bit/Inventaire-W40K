@@ -395,7 +395,7 @@ export function InventoryItem({ serviceCtx, paintHistory, item, faction, ptsMap,
                       <div style={{ color:CURSE_COLOR, fontSize:"10.5px", letterSpacing:"2px", fontFamily:"'Cinzel',serif" }}>☠ RELIQUE MAUDITE · {cursed.name.toUpperCase()}</div>
                       <div style={{ color:"#d8c0e0", fontSize:"13px", fontFamily:"'Crimson Pro',serif", fontStyle:"italic", lineHeight:1.45, marginTop:"3px" }}>{cursed.text}</div>
                       <div style={{ color:"#a890b0", fontSize:"12px", fontFamily:"'Crimson Pro',serif", marginTop:"4px" }}>
-                        {cursed.frozen ? "La corruption est figée : l'ouvrage a commencé. Peins-la pour la purifier." : `Maudite depuis ${cursed.days} jour${cursed.days > 1 ? "s" : ""}. Passe-la « En cours » pour figer la corruption, peins-la pour la purifier.`}
+                        {cursed.frozen ? "La corruption est figée : l'ouvrage a commencé. Peins-la pour la purifier." : `Maudite depuis ${cursed.days ? `${cursed.days} jour${cursed.days > 1 ? "s" : ""}` : "aujourd'hui"}. Passe-la « En cours » pour figer la corruption, peins-la pour la purifier.`}
                       </div>
                     </div>
                   )}

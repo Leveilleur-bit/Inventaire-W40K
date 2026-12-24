@@ -319,6 +319,15 @@ Fond de l'Accueil (7 octobre)
   titre « Jugement annuel » coupé à droite (aperçu/officiel déplacé dans la carte) ; l'Archiviste
   date les ajouts au jour local et non UTC.
 
+### Tour de l'app (24 décembre 2026)
+- Testé : 8 onglets × 3 profils, 24 et 31 déc., 1er au 4 janv., Avent jusqu'au trophée, relique
+  maudite (figer, purifier, nouvelle en janvier), jugement scellé à la main et automatique,
+  Dé, trois lames, État de service, Livre, sauvegarde puis restauration (identique). Aucune erreur.
+- Corrigé : graphique de la Pile of Shame (le chiffre du meilleur mois montait sur le titre) ;
+  Livre de la Croisade (« Un mois de veille » pour un mois avec consécrations, double point après
+  « Chevaliers Imp. ») ; accord de la Prophétie avec un seul Chevalier/Titan ; « 0 jour » de
+  malédiction devient « depuis aujourd'hui » ; titre du Chapelain sur une ligne.
+
 ### Menu des statuts (29 novembre 2026)
 - `PaintCycleBtn` (units.jsx) : le menu de l'appui long s'ouvrait toujours vers le haut, dans la
   liste qui défile, et ses premiers statuts étaient coupés sous la barre des filtres. Il est
